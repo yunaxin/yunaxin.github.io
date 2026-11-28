@@ -172,6 +172,34 @@ import { siteConfig } from "../config";
           </div>
         )
       }
+      {
+        siteConfig.social?.email && (
+          <div class="mt-6 flex flex-wrap items-center gap-2 animate-fade-in animation-delay-600">
+            <a
+              href={`mailto:${siteConfig.social.email}`}
+              class="link-btn link-btn-solid items-center gap-2 whitespace-nowrap"
+              style="display: inline-flex"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" />
+                <path d="M3 7l9 6l9 -6" />
+              </svg>
+              {siteConfig.social.email}
+            </a>
+          </div>
+        )
+      }
     </div>
   </div>
   <div
