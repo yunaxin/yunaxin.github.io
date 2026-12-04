@@ -1,121 +1,64 @@
 ---
 import { siteConfig } from "../config";
-const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
+import ExperienceRole from "./ExperienceRole.astro";
+import { groupExperience } from "../lib/experience";
+import { projectSlug } from "../lib/projects";
 
-const categories: [string, string][] = [
-  ["work", "Research & Internships"],
-  ["parttime", "Part-time"],
-  ["volunteer", "Volunteer"],
-  ["leadership", "Leadership"],
-];
-const groups = categories
-  .map(([key, label]) => ({
-    label,
-    items: siteConfig.experience.filter((e: any) => (e.category ?? "work") === key),
-  }))
-  .filter((g) => g.items.length > 0);
+const experience: any[] = siteConfig.experience ?? [];
+const sections = groupExperience(experience);
+
+// Only links to a project when it exists and has a published case study
+const relatedFor = (role: any) => {
+  const p = (siteConfig.projects ?? []).find((x: any) => x.name === role.relatedProject);
+  return p?.caseStudy ? { name: p.name, href: `/projects/${projectSlug(p)}/` } : undefined;
+};
+
+let n = 0;
 ---
 
 {
-  hasExperience && (
-    <section id="experience" class="max-w-5xl mx-auto p-8 sm:p-12 lg:p-16">
-      <div>
-        <div class="flex flex-col gap-8">
-          <div class="lg:col-span-4">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-bold text-gray-900">
-              Experience
-            </h2>
-            <div
-              class="w-[75px] h-[5px] mt-2 rounded-full"
-              style={`background-color: ${siteConfig.accentColor}`}
-            />
-          </div>
+  experience.length > 0 && (
+    <section id="experience" class="page-section">
+      <h1 class="section-title">Experience</h1>
+      <div class="section-rule" />
+      {siteConfig.experienceIntro && (
+        <p class="mt-6 max-w-2xl body-copy text-base sm:text-[1.0625rem]">{siteConfig.experienceIntro}</p>
+      )}
 
-          <div class="lg:col-span-8">
-            {groups.map((group) => (
-            <div class="mb-20 last:mb-0">
-              <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-10">
-                {group.label}
-              </h3>
-            <div class="relative">
-              {group.items.map((exp: any, index: number) => (
-                <div class="group relative mb-12 last:mb-0">
-                  {/* Timeline dot at top of card */}
-                  <div
-                    class="absolute left-6 -top-2 w-4 h-4 bg-white border-2 rounded-full -translate-x-1/2 z-20 transition-all duration-300 group-hover:scale-150 group-hover:shadow-[0_0_0_6px_rgba(190,74,109,0.2)]"
-                    style={`border-color: ${siteConfig.accentColor}; background-color: ${siteConfig.accentColor}`}
-                  />
+      {sections.map((section) => (
+        <section class="mt-16" aria-labelledby={`sec-${section.id}`}>
+          <h2 id={`sec-${section.id}`} class="subhead">
+            {section.title}
+          </h2>
 
-                  {/* Connecting line below card */}
-                  {index < group.items.length - 1 && (
-                    <div class="absolute left-6 bottom-0 w-0.5 h-12 bg-gray-300 -translate-x-1/2 translate-y-full z-10" />
-                  )}
-
-                  {/* Experience card */}
-                  <div class="card-fx bg-white rounded-lg shadow-sm border border-[#dae5ef] p-4 sm:p-5 md:p-6"
-                  style={`--accent-color: ${siteConfig.accentColor}`}>
-                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between sm:gap-8 mb-4">
-                      <div>
-                        <h3 class="text-lg sm:text-xl font-semibold text-gray-900">
-                          {exp.title}
-                        </h3>
-                        <p
-                          class="text-base sm:text-lg"
-                          style={`color: ${siteConfig.accentColor}`}
-                        >
-                          {exp.company}
-                        </p>
-                        {exp.location && (
-                          <p class="text-xs sm:text-sm text-gray-500 font-mono mt-0.5">
-                            {exp.location}
-                          </p>
-                        )}
-                      </div>
-                      <span class="text-xs sm:text-sm text-gray-500 font-mono mt-2 sm:mt-1.5 sm:shrink-0 sm:whitespace-nowrap">
-                        {exp.dateRange}
-                      </span>
-                    </div>
-
-                    {exp.summary && (
-                      <p class="mb-3 text-sm sm:text-base text-gray-700">
-                        {exp.summary}
-                      </p>
-                    )}
-
-                    <ul class="space-y-2">
-                      {exp.bullets.map((bullet) => (
-                        <li class="flex items-start">
-                          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 mr-3 flex-shrink-0" />
-                          <span class="text-sm sm:text-base text-gray-600">
-                            {bullet}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {exp.links && exp.links.length > 0 && (
-                      <div class="mt-5 flex flex-wrap gap-2">
-                        {exp.links.map((link: any, i: number) => (
-                          <a
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class={i === 0 ? "link-btn link-btn-solid" : "link-btn"}
-                          >
-                            {link.label} ↗
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-            </div>
+          <ol class:list={["timeline mt-8", section.primary ? "space-y-12" : "space-y-9"]} data-tier={section.primary ? "primary" : "secondary"}>
+            {section.roles.map((role: any) => (
+              <ExperienceRole
+                role={role}
+                primary={section.primary}
+                showOrg
+                level={3}
+                id={`exp-${++n}`}
+                related={relatedFor(role)}
+              />
             ))}
-          </div>
-        </div>
-      </div>
+          </ol>
+        </section>
+      ))}
     </section>
   )
 }
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".exp-toggle").forEach((btn) => {
+    const role = btn.closest<HTMLElement>(".exp");
+    const label = btn.querySelector<HTMLElement>(".exp-toggle-label");
+    if (!role || !label) return;
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      role.dataset.collapsed = String(expanded);
+      label.textContent = expanded ? btn.dataset.more! : btn.dataset.less!;
+    });
+  });
+</script>

@@ -1,0 +1,116 @@
+---
+// One position on the Experience timeline.
+import { emphasizeNumbers, splitBullets, typeLabel } from "../lib/experience";
+
+interface Props {
+  role: any;
+  primary: boolean; // research / technical roles get more visual weight
+  showOrg: boolean;
+  level: 3 | 4;
+  id: string;
+  related?: { name: string; href: string };
+}
+const { role, primary, showOrg, level, id, related } = Astro.props;
+
+const Title = `h${level}`;
+const bullets = splitBullets(role);
+const hasMore = bullets.some((b) => b.extra);
+const moreLabel = primary ? "View technical details" : "View more";
+const meta = [typeLabel(role), role.dateRange, role.location].filter(Boolean);
+---
+
+<li class="exp" data-tier={primary ? "primary" : "secondary"} data-collapsed={hasMore ? "true" : undefined}>
+  <Title class="exp-title">{role.title}</Title>
+  {showOrg && <p class="exp-org-line">{role.company}</p>}
+
+  <p class="meta mt-1.5">{meta.join(" · ")}</p>
+
+  {role.summary && <p class="mt-4 body-copy text-[0.9375rem] sm:text-base">{role.summary}</p>}
+
+  {
+    role.metrics && role.metrics.length > 0 && (
+      <div class="exp-metrics-wrap">
+        <dl class="exp-metrics">
+          {role.metrics.map((m: any) => (
+            <div>
+              <dt class="exp-metric-value">{m.value}</dt>
+              <dd class="exp-metric-label">{m.label}</dd>
+            </div>
+          ))}
+        </dl>
+        {role.metricsNote && <p class="exp-metrics-note">{role.metricsNote}</p>}
+      </div>
+    )
+  }
+
+  {
+    bullets.length > 0 && (
+      <ul id={`${id}-details`} class="dot-list mt-4 space-y-2">
+        {bullets.map((b) => (
+          <li class="body-copy text-[0.9375rem] sm:text-base" data-extra={b.extra ? "" : undefined}>
+            {b.planned && <span class="tag tag-inline">Planned</span>}
+            <span set:html={emphasizeNumbers(b.text)} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    hasMore && (
+      <button
+        type="button"
+        class="exp-toggle"
+        aria-expanded="false"
+        aria-controls={`${id}-details`}
+        data-more={moreLabel}
+        data-less="Show less"
+      >
+        <span class="exp-toggle-label">{moreLabel}</span>
+        <svg
+          class="exp-toggle-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6l6 -6" />
+        </svg>
+      </button>
+    )
+  }
+
+  {
+    role.tags && role.tags.length > 0 && (
+      <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies and skills">
+        {role.tags.map((t: string) => (
+          <li class="tag">{t}</li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    ((role.links && role.links.length > 0) || related) && (
+      <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+        {(role.links ?? []).map((link: any) => (
+          <a href={link.url} target="_blank" rel="noopener noreferrer" class="btn btn-sm">
+            {link.label} <span aria-hidden="true">↗</span>
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        ))}
+        {related && (
+          <a href={related.href} class="text-link">
+            Related project: {related.name} <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+    )
+  }
+</li>

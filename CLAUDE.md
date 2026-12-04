@@ -34,14 +34,14 @@ The project follows a component-based architecture with all customization centra
 1. **Single Configuration File**: All content is managed through `src/config.ts` to make customization simple
 2. **Conditional Rendering**: Sections automatically hide if their data is removed from the config
 3. **Component Independence**: Each section is a self-contained component that reads from the config
-4. **Accent Color System**: Single `accentColor` in config propagates throughout the site via CSS custom properties
+4. **Accent Color System**: `accentColor` in config (rose) feeds the canvas background and cursor; all other colors are CSS variables in `global.css`
 
 ## Important Implementation Details
 
 - The site uses Tailwind CSS v4 with the Vite plugin configuration
 - No linting or testing framework is currently configured
 - All components are in `.astro` format (not React/Vue/etc)
-- The project uses IBM Plex Mono font loaded from Google Fonts
+- The design system lives in `src/styles/global.css`: palette tokens (cream, blush, rose, plum, charcoal, white), Playfair Display headings + Inter body (Google Fonts), and shared classes (`.btn`, `.card`, `.tag`, `.eyebrow`, `.page-section`, `.row-item`). Use these instead of hardcoding colors
 - Social links in the config are all optional and will conditionally render
 
 ## Working with Components
@@ -49,7 +49,7 @@ The project follows a component-based architecture with all customization centra
 When modifying components:
 1. Components read directly from the imported `siteConfig` object
 2. Use Tailwind utility classes for styling
-3. Maintain the existing monospace font aesthetic
+3. Keep the editorial look: serif headings (`font-serif`), Inter body, rose for large accents and plum for small text/interactive elements (contrast)
 4. Use Tabler Icons for consistency with existing icons
 
 ## Configuration Structure

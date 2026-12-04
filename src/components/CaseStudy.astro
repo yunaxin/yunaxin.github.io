@@ -1,0 +1,139 @@
+---
+// Case study template for /projects/<slug>/. Every section is optional: it only renders when the
+// project's `caseStudy` object in src/config.ts has that field, so small projects stay small.
+//
+// caseStudy: {
+//   overview, motivation, contribution, dataset, methodology, results, challenges, lessons
+//       -> a string (blank line = new paragraph) or an array of strings (rendered as a list)
+//   metrics:   [{ value: "0.745", label: "F1 score" }]       compact strip near the top
+//   visuals:   [{ src: "/projects/x.png", alt: "...", caption: "..." }]   shown under Results
+//   resources: [{ label: "Report", url: "https://..." }]     extra links (the project's own links are included)
+// }
+import { primaryCategory, projectYear, teamLabel } from "../lib/projects";
+
+interface Props {
+  project: any;
+}
+const { project } = Astro.props;
+const cs = project.caseStudy ?? {};
+
+const sections: [string, string][] = [
+  ["overview", "Project overview"],
+  ["motivation", "Motivation"],
+  ["contribution", "My contribution"],
+  ["dataset", "Dataset"],
+  ["methodology", "Methodology"],
+  ["results", "Results"],
+  ["challenges", "Challenges and limitations"],
+  ["lessons", "Lessons learned"],
+];
+
+const linkLabels: Record<string, string> = { demo: "Live demo", website: "Website", video: "Video", code: "GitHub" };
+const links = [
+  ...(project.links ?? []).map((l: any) => ({ label: linkLabels[l.type] ?? l.type, url: l.url })),
+  ...(cs.resources ?? []),
+];
+
+const metrics = cs.metrics ?? (project.result ? [project.result] : []);
+const meta = [
+  [project.type, project.context].filter(Boolean).join(" · "),
+  project.date,
+  teamLabel(project),
+].filter(Boolean);
+
+// Fall back to the project's own description for the overview
+const content: Record<string, string | string[] | undefined> = {
+  ...cs,
+  overview: cs.overview ?? project.description,
+};
+const paragraphs = (t: string) => t.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+const visible = sections.filter(([key]) => content[key] && (!Array.isArray(content[key]) || (content[key] as string[]).length));
+---
+
+<article class="page-section">
+  <a href="/projects" class="text-link">
+    <span aria-hidden="true">←</span> All projects
+  </a>
+
+  <header class="mt-8">
+    <p class="eyebrow">{primaryCategory(project)}{projectYear(project) ? ` · ${projectYear(project)}` : ""}</p>
+    <h1 class="section-title mt-3 max-w-3xl">{project.name}</h1>
+    <div class="section-rule" />
+    {meta.length > 0 && <p class="mt-5 meta">{meta.join(" · ")}</p>}
+
+    {
+      links.length > 0 && (
+        <div class="mt-6 flex flex-wrap gap-2">
+          {links.map((l: any, i: number) => (
+            <a
+              href={l.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={["btn btn-sm", i === 0 && "btn-solid"]}
+            >
+              {l.label} <span aria-hidden="true">↗</span>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </header>
+
+  {
+    metrics.length > 0 && (
+      <dl class="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-6 border-y border-[var(--line)] py-6">
+        {metrics.map((m: any) => (
+          <div>
+            <dd class="stat-value">{m.value}</dd>
+            <dt class="meta mt-1">{m.label}</dt>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+
+  <div class="mt-4">
+    {
+      visible.map(([key, label]) => {
+        const value = content[key]!;
+        return (
+          <section class="row-item grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-3">
+            <h2 class="md:col-span-3 subhead !text-xl md:!text-[1.375rem]">{label}</h2>
+            <div class="md:col-span-9 max-w-prose">
+              {Array.isArray(value) ? (
+                <ul class="dot-list space-y-2">
+                  {value.map((item) => (
+                    <li class="body-copy">{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <div class="space-y-4">
+                  {paragraphs(value).map((para) => (
+                    <p class="body-copy">{para}</p>
+                  ))}
+                </div>
+              )}
+
+              {key === "results" && cs.visuals && cs.visuals.length > 0 && (
+                <div class="mt-8 space-y-6">
+                  {cs.visuals.map((v: any) => (
+                    <figure>
+                      <img
+                        src={v.src}
+                        alt={v.alt}
+                        loading="lazy"
+                        class="w-full h-auto rounded-[var(--radius-md)] border border-[var(--line)] bg-white"
+                      />
+                      {v.caption && <figcaption class="mt-2 meta">{v.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
+</article>

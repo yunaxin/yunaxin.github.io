@@ -1,0 +1,125 @@
+---
+// One project card, used by the Projects page and the homepage "Selected Work".
+// Every field is optional: only what exists for a project is shown.
+import ProjectCover from "./ProjectCover.astro";
+import { projectSlug, teamLabel } from "../lib/projects";
+
+interface Props {
+  project: any;
+  short?: boolean; // description trimmed to its first two sentences
+}
+const { project, short = false } = Astro.props;
+
+// Button labels and icons (Tabler, 24x24 stroke) for each link type in config.ts
+const linkLabels: Record<string, string> = {
+  demo: "Demo",
+  website: "Website",
+  video: "Video",
+  code: "Code",
+};
+const linkIcons: Record<string, string> = {
+  demo: '<path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" /><path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" /><path d="M15 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />',
+  website:
+    '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" />',
+  video:
+    '<path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" />',
+  code: '<path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />',
+  case: '<path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M9 9h1" /><path d="M9 13h6" /><path d="M9 17h6" />',
+};
+
+const description = short
+  ? project.description.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ")
+  : project.description;
+
+const hasImage = Boolean(project.thumbnail);
+// When there is no image the title sits on the typographic cover, so it is not repeated below
+const meta = [
+  [project.type, project.context].filter(Boolean).join(" · "),
+  project.date,
+  teamLabel(project),
+].filter(Boolean);
+
+const links: { href: string; type: string; label: string; internal?: boolean }[] = [
+  ...(project.caseStudy
+    ? [{ href: `/projects/${projectSlug(project)}/`, type: "case", label: "Case study", internal: true }]
+    : []),
+  ...(project.links ?? []).map((l: any) => ({
+    href: l.url,
+    type: l.type,
+    label: linkLabels[l.type] ?? l.type,
+  })),
+];
+const tags = (project.skills ?? []).slice(0, 5);
+---
+
+<article class="card card-hover h-full flex flex-col overflow-hidden">
+  <ProjectCover project={project} />
+
+  <div class="flex flex-col flex-1 p-5 sm:p-6">
+    {
+      hasImage && (
+        <>
+          <p class="eyebrow">{project.fields?.[0] ?? project.type}</p>
+          <h3 class="mt-2 font-serif text-xl sm:text-[1.375rem] font-semibold leading-snug text-charcoal">
+            {project.name}
+          </h3>
+        </>
+      )
+    }
+
+    {meta.length > 0 && <p class:list={["meta", hasImage && "mt-1.5"]}>{meta.join(" · ")}</p>}
+
+    <p class:list={["text-sm leading-relaxed body-copy", meta.length > 0 || hasImage ? "mt-3" : ""]}>
+      {description}
+    </p>
+
+    {
+      project.result && (
+        <p class="stat mt-4">
+          <span class="stat-value">{project.result.value}</span>
+          <span class="stat-label">{project.result.label}</span>
+        </p>
+      )
+    }
+
+    {
+      tags.length > 0 && (
+        <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+          {tags.map((skill: string) => (
+            <li class="tag">{skill}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      links.length > 0 && (
+        <div class="mt-auto pt-6 flex flex-wrap gap-2">
+          {links.map((link, i) => (
+            <a
+              href={link.href}
+              class:list={["btn btn-sm", i === 0 && "btn-solid"]}
+              {...(link.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={linkIcons[link.type] ?? linkIcons.demo}
+              />
+              <span>{link.label}</span>
+              {!link.internal && <span class="sr-only"> (opens in a new tab)</span>}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</article>

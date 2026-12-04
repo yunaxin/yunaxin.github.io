@@ -1,0 +1,29 @@
+---
+import { siteConfig } from "../config";
+import ProjectCard from "./ProjectCard.astro";
+
+// Reuses the existing project data: `featured: true` in src/config.ts, with an optional `homepage` override
+const featured = (siteConfig.projects ?? []).filter((p: any) => p.homepage ?? p.featured).slice(0, 4);
+---
+
+{
+  featured.length > 0 && (
+    <section id="work" class="home-section">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <div>
+          <h2 class="home-title">Selected Work</h2>
+          <div class="section-rule" />
+        </div>
+        <a href="/projects" class="text-link">
+          View all projects <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+        {featured.map((project: any) => (
+          <ProjectCard project={project} short />
+        ))}
+      </div>
+    </section>
+  )
+}

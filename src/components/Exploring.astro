@@ -1,0 +1,43 @@
+---
+import { siteConfig } from "../config";
+
+// Current research comes straight from the Experience data, so it is only written once
+const current = (siteConfig.experience ?? []).find(
+  (e: any) => (e.category ?? "work") === "work" && /present/i.test(e.dateRange)
+);
+const others = siteConfig.exploring ?? [];
+---
+
+{
+  (current || others.length > 0) && (
+    <section id="exploring" class="home-section">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-6">
+        <div class="md:col-span-4">
+          <h2 class="home-title">Currently Exploring</h2>
+          <div class="section-rule" />
+        </div>
+
+        <div class="md:col-span-8 border-t border-[var(--line)] md:border-t-0">
+          {current && (
+            <div class="py-6 md:pt-0 md:pb-8">
+              <p class="eyebrow">Undergraduate research</p>
+              <p class="mt-3 body-copy text-base sm:text-[1.0625rem]">{current.summary}</p>
+              <p class="mt-3 meta">
+                {current.company} · {current.dateRange}
+              </p>
+              <a href="/experience" class="text-link mt-4">
+                More on my experience <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          )}
+          {others.map((item: any) => (
+            <div class="py-6 border-t border-[var(--line)]">
+              <p class="eyebrow">{item.label}</p>
+              <p class="mt-3 body-copy text-base sm:text-[1.0625rem]">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

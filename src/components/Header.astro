@@ -6,30 +6,23 @@ const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
 const hasEducation = siteConfig.education && siteConfig.education.length > 0;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const cls = (href: string) => (path === href ? "nav-link active" : "nav-link");
+const current = (href: string) => (path === href ? "page" : undefined);
 ---
 
-<header
-  id="header"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-  style={`--accent-color: ${siteConfig.accentColor}`}
->
-  <nav class="max-w-5xl mx-auto px-4 sm:px-8 py-3 sm:py-4">
-    <ul class="flex flex-wrap items-center gap-1 sm:gap-6 justify-center">
+<header id="header" class="site-header fixed top-0 left-0 right-0 z-50">
+  <nav
+    aria-label="Main"
+    class="max-w-5xl mx-auto px-6 sm:px-10 lg:px-16 py-3 sm:py-4 flex items-center justify-between gap-4"
+  >
+    <a href="/" class="monogram" aria-label="Amelia Oo, home">AO.</a>
+    <ul class="flex flex-wrap items-center justify-end gap-x-4 sm:gap-x-8 gap-y-1">
       <li>
-        <a
-          href="/"
-          class={cls("/")}
-        >
-          Home
-        </a>
+        <a href="/" class={cls("/")} aria-current={current("/")}>Home</a>
       </li>
       {
         hasProjects && (
           <li>
-            <a
-              href="/projects"
-              class={cls("/projects")}
-            >
+            <a href="/projects" class={cls("/projects")} aria-current={current("/projects")}>
               Projects
             </a>
           </li>
@@ -38,10 +31,7 @@ const cls = (href: string) => (path === href ? "nav-link active" : "nav-link");
       {
         hasExperience && (
           <li>
-            <a
-              href="/experience"
-              class={cls("/experience")}
-            >
+            <a href="/experience" class={cls("/experience")} aria-current={current("/experience")}>
               Experience
             </a>
           </li>
@@ -50,10 +40,7 @@ const cls = (href: string) => (path === href ? "nav-link active" : "nav-link");
       {
         hasEducation && (
           <li>
-            <a
-              href="/education"
-              class={cls("/education")}
-            >
+            <a href="/education" class={cls("/education")} aria-current={current("/education")}>
               Education
             </a>
           </li>
@@ -62,20 +49,3 @@ const cls = (href: string) => (path === href ? "nav-link active" : "nav-link");
     </ul>
   </nav>
 </header>
-
-<script>
-  window.addEventListener("scroll", () => {
-    const header = document.getElementById("header");
-    if (window.scrollY > 100) {
-      header?.classList.add("bg-[#eaf1f7]/80", "backdrop-blur-sm");
-    } else {
-      header?.classList.remove("bg-[#eaf1f7]/80", "backdrop-blur-sm");
-    }
-  });
-</script>
-
-<style>
-  html {
-    scroll-behavior: smooth;
-  }
-</style>

@@ -1,0 +1,21 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CaseStudy from "../../components/CaseStudy.astro";
+import { siteConfig } from "../../config";
+import { projectSlug } from "../../lib/projects";
+
+// One page per project that has a `caseStudy` object in src/config.ts
+export function getStaticPaths() {
+  return (siteConfig.projects ?? [])
+    .filter((p: any) => p.caseStudy)
+    .map((p: any) => ({ params: { slug: projectSlug(p) }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+---
+
+<Layout title={project.name}>
+  <div class="min-h-screen pt-16 md:pt-20">
+    <CaseStudy project={project} />
+  </div>
+</Layout>

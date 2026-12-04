@@ -1,0 +1,39 @@
+---
+import { siteConfig } from "../config";
+const beyond = siteConfig.beyondData;
+const photos = beyond?.photos ?? [];
+---
+
+{
+  beyond && (
+    <div class="band">
+      <section id="beyond" class="home-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-6">
+          <div class="md:col-span-4">
+            <h2 class="home-title">Beyond Data</h2>
+            <div class="section-rule" />
+          </div>
+
+          <div class="md:col-span-8">
+            <p class="body-copy text-base sm:text-[1.0625rem]">{beyond.text}</p>
+          </div>
+        </div>
+
+        {photos.length > 0 && (
+          <ul class="mt-10 grid grid-cols-2 md:grid-cols-3 gap-4">
+            {photos.map((p: { src: string; alt: string }) => (
+              <li>
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  loading="lazy"
+                  class="w-full aspect-[4/5] object-cover rounded-[var(--radius-md)] border border-[var(--line)]"
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  )
+}

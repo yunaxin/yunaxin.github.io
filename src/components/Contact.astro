@@ -1,0 +1,49 @@
+---
+import { siteConfig } from "../config";
+import { socialLinks } from "../lib/social";
+
+// Email first (solid), then the rest
+const links = socialLinks;
+---
+
+{
+  links.length > 0 && (
+    <section id="contact" class="home-section text-center">
+      <h2 class="home-title">Let's Connect</h2>
+      <div class="section-rule mx-auto" />
+
+      {siteConfig.connect && (
+        <p class="mt-6 mx-auto max-w-xl body-copy text-base sm:text-[1.0625rem]">
+          {siteConfig.connect}
+        </p>
+      )}
+
+      <ul class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        {links.map((l, i) => (
+          <li>
+            <a
+              href={l.href}
+              class={i === 0 ? "btn btn-solid" : "btn"}
+              {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={l.paths}
+              />
+              {l.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
