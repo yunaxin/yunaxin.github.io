@@ -25,6 +25,16 @@ let n = 0;
         <p class="mt-6 max-w-2xl body-copy text-base sm:text-[1.0625rem]">{siteConfig.experienceIntro}</p>
       )}
 
+      {sections.length > 1 && (
+        <nav class="mt-8 flex flex-wrap gap-2" aria-label="Jump to section">
+          {sections.map((section) => (
+            <a href={`#sec-${section.id}`} class="tag jump-link">
+              {section.title}
+            </a>
+          ))}
+        </nav>
+      )}
+
       {sections.map((section) => (
         <section class="mt-16" aria-labelledby={`sec-${section.id}`}>
           <h2 id={`sec-${section.id}`} class="subhead">

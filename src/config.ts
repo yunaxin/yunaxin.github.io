@@ -85,7 +85,7 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       description:
         "Predicts whether a song will be popular from its audio features, using a Random Forest trained on 114K tracks and improved through feature engineering and tuning.",
       result: { value: "0.745", label: "F1 score, up from 0.630" },
-      date: "Mar 2026 - Jun 2026",
+      date: "Mar - Jun 2026",
       team: 2,
       links: [
         { type: "website", url: "https://yunaxin.github.io/Spotify_Predictive_Model/" },
@@ -102,7 +102,7 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       description:
         "Classifies how badly buildings were damaged in a disaster from before and after images with a web prototype for interactive damage assessment.",
       result: { value: "0.76", label: "validation macro F1" },
-      date: "Jul 2026 - Sep 2026",
+      date: "Jul - Sep 2026",
       team: 5,
       links: [
         { type: "demo", url: "https://mindpretzel1--building-damage-classifier-128-fastapi-app.modal.run" },
@@ -117,7 +117,7 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       description:
         "Studies how air quality relates to respiratory deaths across U.S. counties using a regression model, with extreme-pollution days among the strongest predictors.",
       result: { value: "0.92", label: "test R²" },
-      date: "Jan 2026 - Mar 2026",
+      date: "Jan - Mar 2026",
       team: 4,
       links: [
         { type: "code", url: "https://github.com/yunaxin/air-quality-health-analysis" },
@@ -134,7 +134,7 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       description:
         "Analyzed how county-level socioeconomic factors relate to late-stage breast cancer in women under 50 across California, and built an interactive dashboard to explore the results.",
       result: { value: "0.46", label: "model R² · poverty rate was the strongest predictor" },
-      date: "Jan – Mar 2026",
+      date: "Jan - Mar 2026",
       team: 1,
       links: [
         { type: "website", url: "https://yunaxin.github.io/healthcare-analytics-externship/dashboard/index.html" },
@@ -144,7 +144,6 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
     },
     {
       name: "Bikewatching",
-      featured: true,
       type: "Coursework",
       context: "DSC 106",
       fields: ["Data Visualization"],
@@ -159,6 +158,21 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       skills: ["JavaScript", "D3.js", "Mapbox"],
     },
     {
+      name: "Ocean Heat & Rain",
+      featured: true,
+      type: "Coursework",
+      context: "DSC 106",
+      fields: ["Data Visualization"],
+      description:
+        "An interactive data story showing how warming oceans lead to heavier rainfall, using CMIP6 climate model data (1850–2014). Features a rotating globe comparing warming across cities and ocean regions, plus sliders and scatter plots showing that warmer-than-usual ocean years bring more evaporation, water vapor and rain.",
+      date: "Sep - Dec 2026",
+      team: 4,
+      links: [
+        { type: "website", url: "https://ellali86.github.io/final-project/" },
+      ],
+      skills: ["Data Visualization", "Climate Data", "D3.js", "Python"],
+    },
+    {
       name: "Super Bowl Advertising Impact",
       type: "Coursework",
       context: "COGS 108",
@@ -166,7 +180,7 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       description:
         "Measured whether Super Bowl ads move public attention and stock performance for brands like Coca-Cola and Pepsi, using Google Trends and Yahoo Finance data (2016–2025) with time-series and volatility analysis.",
       result: { value: "p > 0.05", label: "ads didn’t significantly move stock returns or volatility; search spikes were inconsistent" },
-      date: "Sep 2025 - Dec 2025",
+      date: "Sep - Dec 2025",
       team: 5,
       links: [
         { type: "video", url: "https://youtu.be/nNGhUMErO2Q" },
@@ -180,7 +194,7 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       type: "Hackathon",
       fields: ["Applied AI", "Machine Learning", "Hackathons"],
       description:
-        "Keeps track of long-running AI agents so they don't loop, stall or overspend. When one goes off track, a Prosecutor, Defense and Judge agent argue the case and rule whether to continue, change strategy, escalate or halt.",
+        "Monitors long-running AI agents for looping, stalled progress, and overspending. When an issue is detected, three AI agents (Prosecutor, Defense, and Judge) review the worker’s activity and decide whether it should continue, change direction, escalate to a human, or stop.",
       date: "Oct 2026",
       team: 3,
       links: [
@@ -229,9 +243,9 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       summary:
         "Working on a research project to support San Diego Rescue Mission’s Mission Academy by identifying early-warning signals of student withdrawal and exploring when interventions may be most effective.",
       bullets: [
-        "Reviewing literature on student retention and survival analysis.",
-        "Developing a survival analysis framework by examining missing data, censoring, and potential sources of bias.",
-        "Exploring how research findings could inform a future dashboard to help staff prioritize student check-ins.",
+        "Reviewing literature on student retention and survival analysis",
+        "Developing a survival analysis framework by examining missing data, censoring, and potential sources of bias",
+        "Exploring how research findings could inform a future dashboard to help staff prioritize student check-ins",
       ],
       // Previous wording, kept for reference (not displayed)
       originalSummary:
@@ -254,21 +268,21 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       metricsNote:
         "Agreement with rule-based reference results. Gemini and Llama 4 were benchmarked separately on the same 500 California immunization checks (50 synthetic records).",
       brief: [
-        "Implemented the agent using Gemini and Google ADK, with a local FastAPI endpoint for normalizing and validating incoming records.",
-        "Encoded California and Washington school-entry requirements as JSON rules, with Python tools that check vaccination ages, dose intervals, and dose-reduction exceptions.",
+        "Implemented the agent using Gemini and Google ADK, with a local FastAPI endpoint for normalizing and validating incoming records",
+        "Encoded California and Washington school-entry requirements as JSON rules, with Python tools that check vaccination ages, dose intervals, and dose-reduction exceptions",
       ],
       details: [
-        "Evaluated the rules on 36 edge cases, ran regression checks on 113 synthetic records across both states, and tested the agent with a free-text immunization history.",
+        "Evaluated the rules on 36 edge cases, ran regression checks on 113 synthetic records across both states, and tested the agent with a free-text immunization history",
       ],
       location: "Remote",
       dateRange: "Jun 2026 - Oct 2026",
       summary:
         "Developed an AI agent prototype that checks immunization records against California and Washington school-entry requirements and explains when follow-up is needed.",
       bullets: [
-        "Implemented the agent using Gemini and Google ADK, with a local FastAPI endpoint for normalizing and validating incoming records.",
-        "Encoded California and Washington school-entry requirements as JSON rules, with Python tools that check vaccination ages, dose intervals, and dose-reduction exceptions, allowing the agent to explain which requirements were met and when follow-up was due.",
-        "Benchmarked Gemini and Llama 4 separately on the same 500 California immunization checks across 50 synthetic records, achieving 99.4% and 99.0% agreement with rule-based reference results, respectively.",
-        "Evaluated the rules on 36 edge cases, ran regression checks on 113 synthetic records across both states, and tested the agent with a free-text immunization history.",
+        "Implemented the agent using Gemini and Google ADK, with a local FastAPI endpoint for normalizing and validating incoming records",
+        "Encoded California and Washington school-entry requirements as JSON rules, with Python tools that check vaccination ages, dose intervals, and dose-reduction exceptions, allowing the agent to explain which requirements were met and when follow-up was due",
+        "Benchmarked Gemini and Llama 4 separately on the same 500 California immunization checks across 50 synthetic records, achieving 99.4% and 99.0% agreement with rule-based reference results, respectively",
+        "Evaluated the rules on 36 edge cases, ran regression checks on 113 synthetic records across both states, and tested the agent with a free-text immunization history",
       ],
     },
     {
@@ -289,10 +303,10 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       summary:
         "Developed a home price predictor using California MLS data, examining how prediction errors varied by price range and how location features affected accuracy.",
       bullets: [
-        "Built a Python pipeline to filter MLS records into single-family home sales, using only training data to determine outlier cutoffs and missing-value imputation.",
-        "Compared five regression models (Linear Regression, Decision Tree, Random Forest, XGBoost, LightGBM); tuned XGBoost performed best.",
-        "Improved linear regression R² from 0.42 to 0.61 by incorporating location features and analyzed prediction errors across five price tiers.",
-        "Deployed a Streamlit app using a separate gradient boosting model to estimate home prices from seven user inputs.",
+        "Built a Python pipeline to filter MLS records into single-family home sales, using only training data to determine outlier cutoffs and missing-value imputation",
+        "Compared five regression models (Linear Regression, Decision Tree, Random Forest, XGBoost, LightGBM); tuned XGBoost performed best",
+        "Improved linear regression R² from 0.42 to 0.61 by incorporating location features and analyzed prediction errors across five price tiers",
+        "Deployed a Streamlit app using a separate gradient boosting model to estimate home prices from seven user inputs",
       ],
       // Previous wording, kept for reference (not displayed)
             originalBullets: [
@@ -316,10 +330,10 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       summary:
         "Analyzed California MLS listing and transaction data using Python and Tableau to understand housing market trends and competitive activity.",
       bullets: [
-        "Automated the aggregation of monthly MLS files from January 2024 onward, consolidating 386K residential sales records.",
-        "Performed exploratory data analysis and data validation to identify missing values, inconsistencies, and potential outliers.",
-        "Engineered housing market metrics, including price per square foot and sale-to-original-list price ratio, and incorporated monthly mortgage rates from FRED.",
-        "Built interactive Tableau dashboards to visualize median sale prices, days on market, listing and sales volumes, and agent and office performance across geographic areas.",
+        "Automated the aggregation of monthly MLS files from January 2024 onward, consolidating 386K residential sales records",
+        "Performed exploratory data analysis and data validation to identify missing values, inconsistencies, and potential outliers",
+        "Engineered housing market metrics, including price per square foot and sale-to-original-list price ratio, and incorporated monthly mortgage rates from FRED",
+        "Built interactive Tableau dashboards to visualize median sale prices, days on market, listing and sales volumes, and agent and office performance across geographic areas",
       ],
       // Previous wording, kept for reference (not displayed)
             originalBullets: [
@@ -343,41 +357,42 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       summary:
         "Support the department's fiscal operations, primarily focusing on salary funding and financial recordkeeping.",
       bullets: [
-        "Process 20+ UCPath funding entries and salary cost transfers each month, totaling approximately $100K, in collaboration with fund managers.",
-        "Track salary funding in Excel and reconcile entries against financial system records to identify discrepancies.",
+        "Process 20+ UCPath funding entries and salary cost transfers monthly, up to $100K per month, in collaboration with fund managers",
+        "Track salary funding in Excel and reconcile entries against financial system records to identify discrepancies",
       ],
     },
     {
       company: "Foothill-De Anza Community College District",
       category: "parttime",
       title: "Cashier",
+      tags: ["Customer Service"],
       location: "Cupertino, CA",
       dateRange: "Oct 2024 - Jun 2025",
       summary: "Worked the cashier’s window, assisting students with payment-related questions and inquiries.",
       brief: [
-        "Processed cash, credit card, and check payments with zero discrepancies.",
-        "Maintained accurate records of daily financial transactions.",
+        "Processed cash, credit card, and check payments with zero discrepancies",
+        "Maintained accurate records of daily financial transactions",
       ], // the original `bullets` below are kept as the source
       bullets: [
-        "Processed cash, credit card, and check payments with zero discrepancies.",
-        "Maintained accurate records of daily financial transactions.",
-        "Assisted students with payment-related questions and inquiries at the cashier's window.",
+        "Processed cash, credit card, and check payments with zero discrepancies",
+        "Maintained accurate records of daily financial transactions",
+        "Assisted students with payment-related questions and inquiries at the cashier's window",
       ],
     },
     {
       company: "UC San Diego",
       category: "volunteer",
       title: "Undergraduate Peer Learning Assistant",
+      tags: ["Teaching", "Public Speaking", "Statistics"],
       highlights: [0, 1],
       location: "San Diego, CA",
       dateRange: "Mar 2026 - Jun 2026",
       summary:
         "Supported COGS 9: Introduction to Data Science through discussion sections and course support.",
       bullets: [
-        "Prepared discussion materials, slides, and interactive polls to reinforce course concepts.",
-        "Collaborated with the TA to facilitate weekly discussion sections of 30+ students.",
-        "Held office hours to answer students' questions and clarify course concepts.",
-        "Assisted with exam administration and grading logistics.",
+        "Co-led weekly discussion sections of 30+ students with the course TA, preparing slides and interactive polls to reinforce course concepts",
+        "Held office hours to help students with concepts such as hypothesis testing and A/B testing",
+        "Assisted with exam administration and grading logistics",
       ],
     },
     {
@@ -388,30 +403,32 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       location: "Remote",
       dateRange: "Apr 2024 - Jun 2024",
       summary: "Teaching assistant for an introductory Python course.",
-      brief: ["Helped students with debugging, assignments and technical support."], // original `bullets` below are kept as the source
+      brief: ["Helped students with debugging, assignments and technical support"], // original `bullets` below are kept as the source
       bullets: [
         "Helped students in an introductory Python course with debugging, assignments and technical support",
       ],
     },
     {
-      company: "De Anza Inter Club Council",
+      company: "De Anza Inter Club Council (ICC)",
       category: "leadership",
       title: "Chair of Finance",
+      tags: ["Budget Management", "Financial Policy"],
       order: 1, // optional: overrides the newest-first order between roles that both have an order
-      highlights: [0, 3],
+      highlights: [0, 2],
       location: "Cupertino, CA",
       dateRange: "Jan 2024 - Jun 2025",
+      summary: "Oversaw funding and financial policy for the student-led governing body of De Anza College’s clubs.",
       bullets: [
-        "Managed a $30K annual budget supporting 80+ active clubs and reviewed funding applications",
-        "Led the first update to the financial code in 5 years",
-        "Delivered a Financial Orientation to clarify funding procedures for student clubs",
-        "Started as an Intern, then served as Vice Chair of Finance before becoming Chair",
+        "Managed a $30K annual budget supporting 80+ active clubs and reviewed 50+ funding applications for approval",
+        "Led the first update to the ICC financial code in 5 years, revising funding rules and reimbursement processes, and delivered a financial orientation to clarify funding procedures for all student clubs",
+        "Served on the executive board, progressing from intern to Vice Chair of Finance, then to elected Chair of Finance",
       ],
     },
     {
       company: "Mentors @ De Anza",
       category: "leadership",
       title: "Vice Chair of Marketing & Content",
+      tags: ["Marketing", "Event Planning"],
       order: 2, // optional: overrides the newest-first order between roles that both have an order
       location: "Cupertino, CA",
       dateRange: "Jul 2024 - Jun 2025",
