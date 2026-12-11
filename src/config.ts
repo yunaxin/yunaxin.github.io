@@ -236,16 +236,13 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       category: "work",
       title: "Undergraduate Researcher",
       tags: ["Research", "Survival Analysis", "EDA"],
-      highlights: [0, 1], // bullets shown by default; the rest show under "View technical details"
-      planned: [2], // bullet indexes (0-based) labelled "Planned"
       location: "San Diego, CA",
       dateRange: "Oct 2026 - Present",
       summary:
         "Working on a research project to support San Diego Rescue Mission’s Mission Academy by identifying early-warning signals of student withdrawal and exploring when interventions may be most effective.",
       bullets: [
-        "Reviewing literature on student retention and survival analysis",
-        "Developing a survival analysis framework by examining missing data, censoring, and potential sources of bias",
-        "Exploring how research findings could inform a future dashboard to help staff prioritize student check-ins",
+        "Conducting a literature review on student retention and relevant statistical methods",
+        "Developing a survival analysis framework that accounts for missing data, censoring, and potential sources of bias",
       ],
       // Previous wording, kept for reference (not displayed)
       originalSummary:
@@ -266,23 +263,24 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
         { value: "99.0%", label: "Llama 4" },
       ],
       metricsNote:
-        "Agreement with rule-based reference results. Gemini and Llama 4 were benchmarked separately on the same 500 California immunization checks (50 synthetic records).",
+        "Agreement with rule-based reference results. Gemini and Llama 4 were benchmarked separately on the same 500 California immunization checks",
       brief: [
-        "Implemented the agent using Gemini and Google ADK, with a local FastAPI endpoint for normalizing and validating incoming records",
-        "Encoded California and Washington school-entry requirements as JSON rules, with Python tools that check vaccination ages, dose intervals, and dose-reduction exceptions",
+        "Implemented the agent using Gemini and Google ADK, where Python tools make every compliance decision and the model explains the results",
+        "Built a data pipeline that converts synthetic Synthea records into per-disease dose ledgers, and a local FastAPI endpoint that normalizes and validates incoming records",
       ],
       details: [
-        "Evaluated the rules on 36 edge cases, ran regression checks on 113 synthetic records across both states, and tested the agent with a free-text immunization history",
+        "Encoded California and Washington school-entry requirements as JSON rules that check vaccination ages, dose intervals, and dose-reduction exceptions, so new states can be added without code changes",
+        "Evaluated the rules on 36 edge cases, ran regression checks across both states, and tested the agent with a free-text immunization history",
       ],
       location: "Remote",
       dateRange: "Jun 2026 - Oct 2026",
       summary:
-        "Developed an AI agent prototype that checks immunization records against California and Washington school-entry requirements and explains when follow-up is needed.",
+        "Developed an AI agent prototype that checks immunization records against state-specific school-entry requirements and explains when follow-up is needed.",
       bullets: [
-        "Implemented the agent using Gemini and Google ADK, with a local FastAPI endpoint for normalizing and validating incoming records",
-        "Encoded California and Washington school-entry requirements as JSON rules, with Python tools that check vaccination ages, dose intervals, and dose-reduction exceptions, allowing the agent to explain which requirements were met and when follow-up was due",
-        "Benchmarked Gemini and Llama 4 separately on the same 500 California immunization checks across 50 synthetic records, achieving 99.4% and 99.0% agreement with rule-based reference results, respectively",
-        "Evaluated the rules on 36 edge cases, ran regression checks on 113 synthetic records across both states, and tested the agent with a free-text immunization history",
+        "Implemented the agent using Gemini and Google ADK, where Python tools make every compliance decision and the model explains the results",
+        "Built a data pipeline that converts synthetic Synthea records into per-disease dose ledgers, and a local FastAPI endpoint that normalizes and validates incoming records",
+        "Encoded California and Washington school-entry requirements as JSON rules that check vaccination ages, dose intervals, and dose-reduction exceptions, so new states can be added without code changes",
+        "Evaluated the rules on 36 edge cases, ran regression checks across both states, and tested the agent with a free-text immunization history",
       ],
     },
     {
@@ -296,17 +294,17 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
         { value: "11.9%", label: "median error" },
       ],
             metricsNote:
-        "Single-family home sales, filtered from approximately 640K MLS records. R² and median error are for tuned XGBoost on a held-out month of nearly 12K sales (linear regression: 22.9% median error).",
+        "Filtered from ~640K MLS records. R² and median error are for tuned XGBoost on a held-out month of ~12K sales",
       highlights: [0, 3], // bullets shown by default; the rest show under "View technical details"
       location: "Remote",
       dateRange: "Jun 2026 - Sep 2026",
       summary:
-        "Developed a home price predictor using California MLS data, examining how prediction errors varied by price range and how location features affected accuracy.",
+        "Developed machine learning models to predict California home sale prices from real estate listing (MLS) data.",
       bullets: [
-        "Built a Python pipeline to filter MLS records into single-family home sales, using only training data to determine outlier cutoffs and missing-value imputation",
-        "Compared five regression models (Linear Regression, Decision Tree, Random Forest, XGBoost, LightGBM); tuned XGBoost performed best",
-        "Improved linear regression R² from 0.42 to 0.61 by incorporating location features and analyzed prediction errors across five price tiers",
-        "Deployed a Streamlit app using a separate gradient boosting model to estimate home prices from seven user inputs",
+        "Built a Python preprocessing pipeline to filter MLS records into single-family home sales, determining outlier thresholds and missing-value imputation using training data",
+        "Compared five regression models (Linear Regression, Decision Tree, Random Forest, XGBoost, and LightGBM), evaluating performance on held-out sales",
+        "Improved Linear Regression R² from 0.42 to 0.61 through location-based feature engineering; analyzed prediction errors across five home price tiers",
+        "Developed an interactive Streamlit app that estimates home prices from seven property features using a separate gradient boosting model",
       ],
       // Previous wording, kept for reference (not displayed)
             originalBullets: [
@@ -330,8 +328,8 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       summary:
         "Analyzed California MLS listing and transaction data using Python and Tableau to understand housing market trends and competitive activity.",
       bullets: [
-        "Automated the aggregation of monthly MLS files from January 2024 onward, consolidating 386K residential sales records",
-        "Performed exploratory data analysis and data validation to identify missing values, inconsistencies, and potential outliers",
+        "Automated the aggregation of monthly MLS files from January 2024 onward, creating a single 386K-record residential sales dataset for market analysis",
+        "Performed exploratory data analysis and data validation, identifying missing values, inconsistencies, and potential outliers to ensure reliable downstream analysis",
         "Engineered housing market metrics, including price per square foot and sale-to-original-list price ratio, and incorporated monthly mortgage rates from FRED",
         "Built interactive Tableau dashboards to visualize median sale prices, days on market, listing and sales volumes, and agent and office performance across geographic areas",
       ],
