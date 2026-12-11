@@ -170,7 +170,7 @@ I’m actively looking for Summer 2027 internships in data analytics, data scien
       links: [
         { type: "website", url: "https://ellali86.github.io/final-project/" },
       ],
-      skills: ["Data Visualization", "Climate Data", "D3.js", "Python"],
+      skills: ["Climate Data", "D3.js", "Python"],
     },
     {
       name: "Super Bowl Advertising Impact",
